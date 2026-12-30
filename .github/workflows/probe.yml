@@ -1,0 +1,17 @@
+name: probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make tiny file
+        run: echo hello > tiny.txt
+      - name: Upload tiny artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiny
+          path: tiny.txt
+          retention-days: 1
